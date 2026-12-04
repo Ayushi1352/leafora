@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-primary: Arial, sans-serif;
+  --font-display: Georgia, serif;
+
+  /* Leafora theme: warm cream and sand with leaf green, a terracotta (clay pot) accent and deep forest text */
+  /* Deep forest (titles, the "Why" band, the help strip, the footer), a lighter tone for cards on it, and lines on it */
+  --color-ink: #1f3a2b;
+  --color-ink-soft: #2a4a37;
+  --color-ink-line: #3d5c49;
+  /* Leaf green (buttons, highlighted title words, icons), deeper on hover, light on forest, pale for tints */
+  --color-green: #2e6b46;
+  --color-green-deep: #24563a;
+  --color-green-light: #a9d5b5;
+  --color-green-soft: #e4efe5;
+  /* Terracotta (the tags, the price chips, the logo's pot, small highlights) and its pale tint */
+  --color-clay: #c4683f;
+  --color-clay-soft: #f6e3d8;
+  /* the stars */
+  --color-amber: #e9a23b;
+
+  /* Text */
+  --color-text: #3d4a42;
+  --color-text-soft: #515d56;
+  --color-text-muted: #66716a;
+  --color-white: #ffffff;
+  --color-white-70: rgba(255, 255, 255, 0.72);
+  --color-white-12: rgba(255, 255, 255, 0.12);
+
+  /* Backgrounds and borders */
+  --color-bg-main: #fbf8f2;
+  /* warm sand: the hero, the plants and the FAQ */
+  --color-bg-tint: #f2eee4;
+  /* Shown on both sides of the page when the screen is wider than 1920px (or the browser is zoomed out). */
+  --color-bg-backdrop: #e4ddcf;
+  --color-border: #e6dfd0;
+  --color-border-strong: #d2c8b4;
+
+  /* Shadows and overlays */
+  --color-shadow: rgba(31, 58, 43, 0.1);
+  --color-shadow-strong: rgba(31, 58, 43, 0.22);
+  --color-overlay: rgba(31, 58, 43, 0.5);
+  /* the glow under the green buttons and behind the "Why" band */
+  --color-shadow-green: rgba(46, 107, 70, 0.36);
+  /* the green ring around a form field in focus */
+  --color-green-ring: rgba(46, 107, 70, 0.16);
+  /* the frosted chips over photos */
+  --color-glass: rgba(251, 248, 242, 0.92);
+}

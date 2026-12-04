@@ -1,0 +1,666 @@
+{
+  "common": {
+    "theme": {
+      "fonts": {
+        "primary": "var(--font-jakarta)",
+        "display": "var(--font-fraunces)"
+      }
+    },
+    "metadata": {
+      "title": "Leafora | Indoor Plants, Balcony Gardens & Plant Care at Home",
+      "description": "Leafora delivers healthy indoor plants, sets up balcony and vertical gardens and sends trained gardeners for plant care visits. Free delivery, potting and a 30-day plant guarantee.",
+      "lang": "en"
+    },
+    "company": {
+      "logo": "/images/leafora-logo.png",
+      "logoLight": "/images/leafora-logo-light.png",
+      "logoAlt": "Leafora Plants & Gardens",
+      "logoWidth": 581,
+      "logoHeight": 192,
+      "contactItems": [
+        {
+          "id": "phone",
+          "icon": "TbPhone",
+          "title": "Call Us",
+          "lines": [
+            "+1 0000000000"
+          ],
+          "url": "tel:+10000000000"
+        },
+        {
+          "id": "email",
+          "icon": "TbMail",
+          "title": "Email Us",
+          "lines": [
+            "info@xyz.com"
+          ],
+          "url": "mailto:info@xyz.com"
+        },
+        {
+          "id": "address",
+          "icon": "TbMapPin",
+          "title": "Nursery & Studio",
+          "lines": [
+            "123 Main Street,",
+            "New York, NY 10001"
+          ],
+          "url": "https://www.google.com/maps/search/?api=1&query=123+Main+Street+New+York+NY+10001"
+        },
+        {
+          "id": "hours",
+          "icon": "TbClock",
+          "title": "Open Hours",
+          "lines": [
+            "Mon–Sat: 8am–8pm",
+            "Sun: 9am–6pm"
+          ]
+        }
+      ]
+    },
+    "Footer": {
+      "description": "Healthy plants, beautiful balcony gardens and expert care, delivered to your door by people who love green as much as you do.",
+      "socialLabel": "Follow Leafora",
+      "socialLinks": [
+        {
+          "id": "instagram",
+          "icon": "FaInstagram",
+          "label": "Instagram",
+          "url": "https://www.instagram.com/"
+        },
+        {
+          "id": "facebook",
+          "icon": "FaFacebookF",
+          "label": "Facebook",
+          "url": "https://www.facebook.com/"
+        },
+        {
+          "id": "pinterest",
+          "icon": "FaPinterestP",
+          "label": "Pinterest",
+          "url": "https://www.pinterest.com/"
+        },
+        {
+          "id": "youtube",
+          "icon": "FaYoutube",
+          "label": "YouTube",
+          "url": "https://www.youtube.com/"
+        }
+      ],
+      "linkGroups": [
+        {
+          "id": "company",
+          "title": "Company",
+          "linkIds": [
+            "about",
+            "testimonials",
+            "faq",
+            "#contact"
+          ]
+        },
+        {
+          "id": "explore",
+          "title": "Explore",
+          "linkIds": [
+            "why",
+            "services",
+            "plants"
+          ]
+        }
+      ],
+      "contactTitle": "Get in Touch",
+      "contactIds": [
+        "phone",
+        "email",
+        "address"
+      ],
+      "copyrightText": "© {year} Leafora Plants & Gardens. All Rights Reserved. Powered by {poweredBy}.",
+      "poweredBy": {
+        "label": "Lestow",
+        "url": "https://lestow.com/"
+      }
+    }
+  },
+  "categories": {
+    "Startup": {
+      "sections": {
+        "Header": {
+          "variants": {
+            "StartupHeader1": {
+              "logoUrl": "/",
+              "homeLabel": "Leafora — back to top",
+              "navLinks": [
+                {
+                  "id": "home",
+                  "label": "Home",
+                  "url": "#home"
+                },
+                {
+                  "id": "about",
+                  "label": "About Us",
+                  "url": "#about"
+                },
+                {
+                  "id": "why",
+                  "label": "Why Choose Us",
+                  "url": "#why"
+                },
+                {
+                  "id": "services",
+                  "label": "Services",
+                  "url": "#services"
+                },
+                {
+                  "id": "plants",
+                  "label": "Plants",
+                  "url": "#plants"
+                },
+                {
+                  "id": "testimonials",
+                  "label": "Testimonials",
+                  "url": "#testimonials"
+                },
+                {
+                  "id": "faq",
+                  "label": "FAQ",
+                  "url": "#faq"
+                }
+              ],
+              "buttonText": "Book a Visit",
+              "buttonUrl": "#contact",
+              "mainNavLabel": "Main",
+              "mobileNavLabel": "Mobile",
+              "openMenuLabel": "Open menu",
+              "closeMenuLabel": "Close menu"
+            }
+          }
+        },
+        "Hero": {
+          "variants": {
+            "StartupHero1": {
+              "id": "home",
+              "label": "Plants, pots & gardens at your door",
+              "titleTop": "Bring nature home,",
+              "titleAccent": "we’ll do the rest",
+              "description": "Healthy indoor plants, beautiful balcony gardens and expert care visits, delivered and set up by our own gardeners, so your home stays green without the guesswork.",
+              "primaryButton": {
+                "text": "Shop Plants",
+                "url": "#plants"
+              },
+              "secondaryButton": {
+                "text": "Book a Free Visit",
+                "url": "#contact"
+              },
+              "card": {
+                "label": "Plant of the month",
+                "title": "Monstera Deliciosa",
+                "price": "₹899",
+                "image": "/images/plant-monstera.webp",
+                "imageAlt": "A monstera with large split leaves in a terracotta pot held up against a white wall"
+              },
+              "badge": {
+                "icon": "TbTruckDelivery",
+                "label": "Free delivery\n& potting"
+              },
+              "image": "/images/hero-living-room.webp",
+              "imageAlt": "A bright living room with a mustard sideboard, an orange armchair and tall green plants in brass and white pots"
+            }
+          }
+        },
+        "Services": {
+          "variants": {
+            "StartupServices1": {
+              "id": "services",
+              "label": "Our Services",
+              "titleTop": "All your plants need,",
+              "titleAccent": "in one place",
+              "description": "From a single plant on your desk to a full balcony garden, our gardeners choose, set up and care for it all.",
+              "items": [
+                {
+                  "id": "styling",
+                  "icon": "TbPlant2",
+                  "title": "Plant Styling",
+                  "text": "We choose plants for your light and space, pot them in designer planters and place them.",
+                  "price": "From ₹1,499",
+                  "image": "/images/service-plant-styling.webp",
+                  "imageAlt": "A rattan chair surrounded by leafy plants in terracotta pots in a bright corner"
+                },
+                {
+                  "id": "balcony",
+                  "icon": "TbSun",
+                  "title": "Balcony Gardens",
+                  "text": "Planters, soil, plants and drip watering, designed for your balcony and set up in a day.",
+                  "price": "From ₹7,999",
+                  "image": "/images/service-balcony-garden.webp",
+                  "imageAlt": "A small balcony garden with a white bistro table, a lantern and pots of herbs and flowers"
+                },
+                {
+                  "id": "care",
+                  "icon": "TbShovel",
+                  "title": "Plant Care",
+                  "text": "Monthly visits to water, feed, prune and repot, so your plants stay healthy all year.",
+                  "price": "From ₹699",
+                  "image": "/images/service-plant-care.webp",
+                  "imageAlt": "Hands holding a plant with its root ball, with a smiling gardener behind"
+                },
+                {
+                  "id": "vertical",
+                  "icon": "TbLayoutGrid",
+                  "title": "Vertical Gardens",
+                  "text": "Living green walls for homes, offices and cafés, with a self-watering system built in.",
+                  "price": "From ₹14,999",
+                  "image": "/images/service-vertical-garden.webp",
+                  "imageAlt": "A tall living wall of ferns and leafy plants along a modern corridor"
+                }
+              ]
+            }
+          }
+        },
+        "Plants": {
+          "variants": {
+            "StartupPlants1": {
+              "id": "plants",
+              "label": "Shop Plants",
+              "titleTop": "Healthy plants,",
+              "titleAccent": "hand-picked for you",
+              "description": "Grown in our nursery, potted in a planter of your choice and delivered with a care card. Every plant has a 30-day guarantee.",
+              "lightLabel": "Light",
+              "waterLabel": "Water",
+              "detailsText": "Enquire",
+              "detailsUrl": "#contact",
+              "categories": [
+                {
+                  "id": "large",
+                  "title": "Large Plants"
+                },
+                {
+                  "id": "low-light",
+                  "title": "Low Light"
+                },
+                {
+                  "id": "air-purifying",
+                  "title": "Air Purifying"
+                },
+                {
+                  "id": "succulents",
+                  "title": "Succulents"
+                }
+              ],
+              "items": [
+                {
+                  "id": "monstera",
+                  "category": "large",
+                  "tag": "Bestseller",
+                  "title": "Monstera Deliciosa",
+                  "size": "Medium · 2–3 ft",
+                  "light": "Bright, indirect",
+                  "water": "Weekly",
+                  "price": "₹899",
+                  "image": "/images/plant-monstera.webp",
+                  "imageAlt": "A monstera with large split leaves in a terracotta pot held up against a white wall"
+                },
+                {
+                  "id": "snake-plant",
+                  "category": "low-light",
+                  "tag": "Easy care",
+                  "title": "Snake Plant",
+                  "size": "Medium · 2 ft",
+                  "light": "Low to bright",
+                  "water": "Every 2 weeks",
+                  "price": "₹549",
+                  "image": "/images/plant-snake-plant.webp",
+                  "imageAlt": "A snake plant with upright yellow-edged leaves in a grey stone pot on a white mantelpiece"
+                },
+                {
+                  "id": "peace-lily",
+                  "category": "air-purifying",
+                  "tag": "New",
+                  "title": "Peace Lily",
+                  "size": "Medium · 1.5 ft",
+                  "light": "Medium, indirect",
+                  "water": "Twice a week",
+                  "price": "₹499",
+                  "image": "/images/plant-peace-lily.webp",
+                  "imageAlt": "A peace lily with glossy dark green leaves in a white pot"
+                },
+                {
+                  "id": "jade-plant",
+                  "category": "succulents",
+                  "title": "Jade Plant",
+                  "size": "Small · 8 in",
+                  "light": "Bright",
+                  "water": "Every 2 weeks",
+                  "price": "₹349",
+                  "image": "/images/plant-jade-plant.webp",
+                  "imageAlt": "A small jade plant with round fleshy leaves in a wide white pot"
+                },
+                {
+                  "id": "fiddle-leaf-fig",
+                  "category": "large",
+                  "title": "Fiddle Leaf Fig",
+                  "size": "Tall · 3–4 ft",
+                  "light": "Bright, indirect",
+                  "water": "Weekly",
+                  "price": "₹1,299",
+                  "image": "/images/plant-fiddle-leaf-fig.webp",
+                  "imageAlt": "A fiddle leaf fig with large wavy leaves in a white pot held up in two hands"
+                },
+                {
+                  "id": "zz-plant",
+                  "category": "low-light",
+                  "tag": "Sale",
+                  "title": "ZZ Plant",
+                  "size": "Medium · 1.5–2 ft",
+                  "light": "Low to medium",
+                  "water": "Every 2 weeks",
+                  "price": "₹599",
+                  "oldPrice": "₹749",
+                  "image": "/images/plant-zz-plant.webp",
+                  "imageAlt": "A ZZ plant with glossy upright stems in a sage green pot"
+                },
+                {
+                  "id": "areca-palm",
+                  "category": "air-purifying",
+                  "title": "Areca Palm",
+                  "size": "Tall · 4 ft",
+                  "light": "Bright, indirect",
+                  "water": "Twice a week",
+                  "price": "₹1,199",
+                  "image": "/images/plant-areca-palm.webp",
+                  "imageAlt": "A bushy areca palm with feathery fronds in a large grey pot"
+                },
+                {
+                  "id": "money-plant",
+                  "category": "air-purifying",
+                  "tag": "Lucky plant",
+                  "title": "Money Plant",
+                  "size": "Small · 1 ft",
+                  "light": "Low to bright",
+                  "water": "Weekly",
+                  "price": "₹249",
+                  "image": "/images/plant-money-plant.webp",
+                  "imageAlt": "A money plant with heart-shaped green and yellow leaves in a white pot held up against a white wall"
+                },
+                {
+                  "id": "zebra-haworthia",
+                  "category": "succulents",
+                  "tag": "Bestseller",
+                  "title": "Zebra Haworthia",
+                  "size": "Small · 6 in",
+                  "light": "Bright",
+                  "water": "Every 3 weeks",
+                  "price": "₹299",
+                  "image": "/images/plant-zebra-haworthia.webp",
+                  "imageAlt": "A zebra haworthia succulent with white striped leaves in a mint green pot"
+                }
+              ]
+            }
+          }
+        },
+        "About": {
+          "variants": {
+            "StartupAbout1": {
+              "id": "about",
+              "label": "About Us",
+              "titleTop": "Grown from a love",
+              "titleAccent": "for green spaces",
+              "description": "Leafora began in 2019 on a Pune rooftop, where two friends grew plants for neighbours with no time to garden. Today 40 gardeners run our own nursery and have greened more than 3,000 homes and offices.",
+              "features": [
+                {
+                  "id": "nursery",
+                  "icon": "TbPlant",
+                  "title": "Grown in our own nursery",
+                  "text": "Every plant is raised and hardened in our nursery for weeks before it reaches you."
+                },
+                {
+                  "id": "eco",
+                  "icon": "TbRecycle",
+                  "title": "Eco-friendly, pot to soil",
+                  "text": "Organic potting mix, natural fertilisers and planters made from recycled material."
+                }
+              ],
+              "badge": {
+                "value": "2019",
+                "label": "Growing since"
+              },
+              "primaryImage": "/images/about-plant-shop.webp",
+              "primaryImageAlt": "A sunlit plant studio with potted plants on wooden stools and shelves by a large window",
+              "secondaryImage": "/images/about-planting.webp",
+              "secondaryImageAlt": "Hands pressing dark soil around small green seedlings in a garden bed"
+            }
+          }
+        },
+        "Why": {
+          "variants": {
+            "StartupWhy1": {
+              "id": "why",
+              "label": "Why Choose Us",
+              "titleTop": "Plants that thrive,",
+              "titleAccent": "care that lasts",
+              "description": "We do more than deliver a plant. We make sure it grows happily in your home.",
+              "items": [
+                {
+                  "id": "guarantee",
+                  "icon": "TbShieldCheck",
+                  "title": "30-day plant guarantee",
+                  "text": "If a plant does not settle in, we replace it free of charge within 30 days."
+                },
+                {
+                  "id": "delivery",
+                  "icon": "TbTruckDelivery",
+                  "title": "Free delivery & potting",
+                  "text": "Our own team delivers, pots and places every order, never a courier."
+                },
+                {
+                  "id": "gardeners",
+                  "icon": "TbUserCheck",
+                  "title": "Trained gardeners",
+                  "text": "They know which plant suits which corner, light and season of the year."
+                },
+                {
+                  "id": "whatsapp",
+                  "icon": "TbBrandWhatsapp",
+                  "title": "Plant help on WhatsApp",
+                  "text": "Send a photo of a yellow leaf and a plant expert replies the same day."
+                }
+              ],
+              "badge": {
+                "value": "98%",
+                "label": "of our plants still thriving\nafter six months"
+              },
+              "image": "/images/why-nursery.webp",
+              "imageAlt": "Rows of healthy palms and leafy plants on wooden benches in a sunlit greenhouse"
+            }
+          }
+        },
+        "Testimonials": {
+          "variants": {
+            "StartupTestimonials1": {
+              "id": "testimonials",
+              "label": "Testimonials",
+              "titleTop": "Loved by plant parents",
+              "titleAccent": "across the city",
+              "ratingLabel": "{stars} out of 5 stars",
+              "serviceLabel": "Booked",
+              "items": [
+                {
+                  "id": "meera-joshi",
+                  "quote": "Our bare balcony is now the favourite spot in the house. The team set up planters, lights and drip watering in one day, and everything is still thriving a year later.",
+                  "name": "Meera Joshi",
+                  "role": "Homeowner · Pune",
+                  "serviceId": "balcony",
+                  "stars": 5,
+                  "image": "/images/review-meera.webp",
+                  "imageAlt": "Meera Joshi smiling, with long dark hair and gold earrings"
+                },
+                {
+                  "id": "karan-mehta",
+                  "quote": "The green wall changed the whole feel of our café. Guests photograph it every day, and the self-watering system means we barely think about it.",
+                  "name": "Karan Mehta",
+                  "role": "Café owner · Mumbai",
+                  "serviceId": "vertical",
+                  "stars": 5,
+                  "image": "/images/review-karan.webp",
+                  "imageAlt": "Karan Mehta smiling in glasses and a dark blazer"
+                },
+                {
+                  "id": "lata-iyer",
+                  "quote": "I love plants but my knees do not. Their gardener visits every month, and my monstera and ferns have never looked healthier.",
+                  "name": "Lata Iyer",
+                  "role": "Retired teacher · Bengaluru",
+                  "serviceId": "care",
+                  "stars": 5,
+                  "image": "/images/review-lata.webp",
+                  "imageAlt": "Lata Iyer smiling in glasses and a checked shirt"
+                }
+              ]
+            }
+          }
+        },
+        "Faq": {
+          "variants": {
+            "StartupFaq1": {
+              "id": "faq",
+              "label": "FAQ",
+              "titleTop": "Questions?",
+              "titleAccent": "We’re happy to help",
+              "description": "What plant lovers usually ask before their first order or garden setup.",
+              "items": [
+                {
+                  "id": "low-light",
+                  "question": "Which plants grow well with little sunlight?",
+                  "answer": "Snake plants, ZZ plants and peace lilies are happy in low light. Tell us about your room and our gardener will suggest the right ones on the free visit."
+                },
+                {
+                  "id": "guarantee",
+                  "question": "What if my plant dies after delivery?",
+                  "answer": "Every plant has a 30-day guarantee. If it does not settle in, send us a photo on WhatsApp and we replace it free of charge."
+                },
+                {
+                  "id": "balcony-cost",
+                  "question": "How much does a balcony garden cost?",
+                  "answer": "Most balconies cost between ₹7,999 and ₹25,000, depending on the size, planters and watering system. You get a fixed quote after the free visit."
+                },
+                {
+                  "id": "pots",
+                  "question": "Do the plants come with pots?",
+                  "answer": "Yes. Every plant arrives in a planter of your choice, with fresh organic soil and a care card that explains light and water."
+                },
+                {
+                  "id": "travel",
+                  "question": "Can you look after my plants while I travel?",
+                  "answer": "Yes. Book care visits for the weeks you are away and our gardener will water, feed and check every plant."
+                }
+              ]
+            }
+          }
+        },
+        "Contact": {
+          "variants": {
+            "StartupContact1": {
+              "id": "contact",
+              "label": "Contact Us",
+              "titleTop": "Let’s grow",
+              "titleAccent": "something beautiful",
+              "description": "Book a free visit, ask about a plant or plan a balcony garden. A real gardener replies within one working day.",
+              "info": {
+                "title": "Visit or reach us"
+              },
+              "form": {
+                "title": "Book a free garden visit",
+                "text": "Tell us about your space and we will call you to fix a time."
+              }
+            }
+          }
+        },
+        "EnquiryForm": {
+          "variants": {
+            "StartupEnquiryForm1": {
+              "fields": {
+                "name": {
+                  "placeholder": "Full name *",
+                  "icon": "TbUser"
+                },
+                "phone": {
+                  "placeholder": "Phone *",
+                  "icon": "TbPhone"
+                },
+                "email": {
+                  "placeholder": "Email *",
+                  "icon": "TbMail"
+                },
+                "city": {
+                  "placeholder": "Your area or city *",
+                  "icon": "TbMapPin"
+                },
+                "service": {
+                  "placeholder": "Service you need *",
+                  "icon": "TbPlant2"
+                },
+                "plant": {
+                  "placeholder": "Plant (optional)",
+                  "icon": "TbPlant"
+                },
+                "message": {
+                  "placeholder": "Tell us about your space (optional)",
+                  "icon": "TbMessage2"
+                }
+              },
+              "button": "Book My Free Visit",
+              "sending": "Sending...",
+              "note": "We reply within one working day.",
+              "successTitle": "Thank you, {name}!",
+              "success": "Your request is in. A gardener will call you within one working day to fix your free visit.",
+              "closeLabel": "Close message"
+            }
+          }
+        }
+      },
+      "templateComponents": {
+        "template-1": {
+          "shared": {
+            "Header": "StartupHeader1",
+            "Footer": "common.Footer"
+          },
+          "pages": {
+            "home": {
+              "components": [
+                {
+                  "key": "Hero",
+                  "component": "StartupHero1"
+                },
+                {
+                  "key": "About",
+                  "component": "StartupAbout1"
+                },
+                {
+                  "key": "Why",
+                  "component": "StartupWhy1"
+                },
+                {
+                  "key": "Services",
+                  "component": "StartupServices1"
+                },
+                {
+                  "key": "Plants",
+                  "component": "StartupPlants1"
+                },
+                {
+                  "key": "Testimonials",
+                  "component": "StartupTestimonials1"
+                },
+                {
+                  "key": "Faq",
+                  "component": "StartupFaq1"
+                },
+                {
+                  "key": "Contact",
+                  "component": "StartupContact1"
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}
