@@ -27,9 +27,7 @@ export const ScrollReveal = () => {
       { rootMargin: "0px 0px -40px 0px", threshold: 0.12 },
     );
 
-    const targets = [...document.querySelectorAll<HTMLElement>("[data-reveal]")].filter(
-      (el) => el.getBoundingClientRect().top > window.innerHeight,
-    );
+    const targets = [...document.querySelectorAll<HTMLElement>("[data-reveal]")].filter((el) => el.getBoundingClientRect().top > window.innerHeight);
     for (const el of targets) {
       // Paused on its first frame (fill: backwards), so the element waits hidden until it is played
       const reveal = el.animate(

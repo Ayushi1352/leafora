@@ -23,18 +23,12 @@ export const useActiveSection = (urls: string[]) => {
       const sections = ids
         .map((id) => document.getElementById(id))
         .filter((el): el is HTMLElement => el !== null)
-        .sort(
-          (a, b) =>
-            a.getBoundingClientRect().top - b.getBoundingClientRect().top,
-        );
+        .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top);
       if (!sections.length) return;
-      const atBottom =
-        window.innerHeight + window.scrollY >=
-        document.documentElement.scrollHeight - 2;
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
       const line = Math.min(window.innerHeight * 0.4, 200);
       let current = sections[0];
-      for (const section of sections)
-        if (section.getBoundingClientRect().top <= line) current = section;
+      for (const section of sections) if (section.getBoundingClientRect().top <= line) current = section;
       setActive(atBottom ? sections[sections.length - 1].id : current.id);
     };
     const onChange = () => {

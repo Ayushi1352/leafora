@@ -46,8 +46,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           The whole site sits in one frame, at most 1920px wide and centred. Up to 1920px it fills the screen, so
           nothing changes; on wider screens or when the browser is zoomed out the page stays in the middle with
           equal space on both sides instead of stretching.
+          --section-gap is the one space above and below every section (the hero's bottom too): 48px on every screen,
+          phones, tablets, 1024px and 1440px alike. From 1024px up it is set in px, not rem, so it does not scale with the page.
         */}
-        <div className="mx-auto flex min-h-screen w-full max-w-[120rem] flex-col overflow-x-clip bg-[var(--color-bg-main)]">
+        <div className="mx-auto flex min-h-screen w-full max-w-[120rem] flex-col overflow-x-clip bg-[var(--color-bg-main)] [--section-gap:3rem] lg:[--section-gap:48px]">
           <Header data={headerData} company={commonData.company} />
           {children}
           <ScrollReveal />

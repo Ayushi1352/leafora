@@ -1,16 +1,5 @@
-import type {
-  CompanyData,
-  ContactData,
-  EnquiryFormData,
-  PlantItem,
-  ServiceItem,
-} from "@/types/templates.types";
-import { SectionTitle } from "@/components/ui/SectionHeading";
-import {
-  scrollMargin,
-  sectionSpace,
-  sidePadding,
-} from "@/components/ui/sectionSpace";
+import type { CompanyData, ContactData, EnquiryFormData, PlantItem, ServiceItem } from "@/types/templates.types";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Icon } from "@/components/ui/Icon";
 import { external } from "@/components/ui/links";
 import { EnquiryForm } from "@/components/sections/EnquiryForm";
@@ -39,15 +28,10 @@ export const ContactSection = ({
   if (!data) return null;
 
   return (
-    <section
-      id={data.id}
-      className={`bg-[var(--color-bg-main)] ${scrollMargin} ${sectionSpace}`}
-    >
-      <div
-        className={`grid gap-10 lg:grid-cols-[1fr_54rem] lg:gap-[6rem] ${sidePadding}`}
-      >
+    <section id={data.id} className="bg-[var(--color-bg-main)] scroll-mt-16 lg:scroll-mt-[5.5rem] py-[var(--section-gap)]">
+      <div className="grid gap-10 lg:grid-cols-[1fr_54rem] lg:gap-[6rem] px-4 sm:px-6 md:px-8 lg:px-[7rem]">
         <div className="flex min-w-0 flex-col">
-          <SectionTitle data={data} breakAccent />
+          <SectionHeading label={data.label} titleTop={data.titleTop} titleAccent={data.titleAccent} description={data.description} breakAccent />
 
           <h3
             data-reveal
@@ -55,24 +39,15 @@ export const ContactSection = ({
           >
             {data.info.title}
           </h3>
-          <ul
-            data-reveal
-            className="mt-4 grid gap-3 sm:grid-cols-2 lg:mt-[1.6rem] lg:flex-1 lg:auto-rows-fr lg:gap-[1.2rem]"
-          >
+          <ul data-reveal className="mt-4 grid gap-3 sm:grid-cols-2 lg:mt-[1.6rem] lg:flex-1 lg:auto-rows-fr lg:gap-[1.2rem]">
             {company.contactItems.map((item) => {
               const content = (
                 <>
                   <span className="grid size-11 shrink-0 place-items-center rounded-full bg-[var(--color-green-soft)] text-[var(--color-green)] transition-colors duration-300 group-hover:bg-[var(--color-green)] group-hover:text-[var(--color-white)] lg:size-[3.2rem]">
-                    <Icon
-                      name={item.icon}
-                      className="size-5 lg:size-[1.45rem]"
-                      strokeWidth={1.8}
-                    />
+                    <Icon name={item.icon} className="size-5 lg:size-[1.45rem]" strokeWidth={1.8} />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block font-sans text-[0.8rem] font-medium text-[var(--color-text-muted)] lg:text-[1.15rem]">
-                      {item.title}
-                    </span>
+                    <span className="block font-sans text-[0.8rem] font-medium text-[var(--color-text-muted)] lg:text-[1.15rem]">{item.title}</span>
                     <span
                       className={`mt-0.5 block whitespace-pre-line font-sans text-[0.95rem] font-bold text-[var(--color-ink)] transition-colors duration-300 lg:mt-[0.3rem] lg:text-[1.3rem] lg:leading-[1.95rem] ${item.url ? "group-hover:text-[var(--color-green)]" : ""}`}
                     >
@@ -112,12 +87,8 @@ export const ContactSection = ({
           <h3 className="font-display text-[1.5rem] font-semibold leading-tight tracking-[-0.01em] text-[var(--color-ink)] sm:text-[1.75rem] lg:text-[2.6rem]">
             {data.form.title}
           </h3>
-          <p className="mt-2 font-sans text-[0.95rem] text-[var(--color-text-soft)] lg:mt-[0.7rem] lg:text-[1.35rem]">
-            {data.form.text}
-          </p>
-          {form && (
-            <EnquiryForm data={form} services={services} plants={plants} />
-          )}
+          <p className="mt-2 font-sans text-[0.95rem] text-[var(--color-text-soft)] lg:mt-[0.7rem] lg:text-[1.35rem]">{data.form.text}</p>
+          {form && <EnquiryForm data={form} services={services} plants={plants} />}
         </div>
       </div>
     </section>

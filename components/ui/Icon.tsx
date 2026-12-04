@@ -1,11 +1,5 @@
 import type { IconType } from "react-icons";
-import {
-  FaFacebookF,
-  FaInstagram,
-  FaPinterestP,
-  FaStar,
-  FaYoutube,
-} from "react-icons/fa6";
+import { FaFacebookF, FaInstagram, FaPinterestP, FaStar, FaYoutube } from "react-icons/fa6";
 import {
   TbArrowRight,
   TbArrowUpRight,
@@ -77,11 +71,5 @@ type Props = {
 
 export const Icon = ({ name, className, strokeWidth }: Props) => {
   const Component = icons[name] ?? TbCheck;
-  return (
-    <Component
-      className={className}
-      strokeWidth={name.startsWith("Tb") ? strokeWidth : undefined}
-      aria-hidden="true"
-    />
-  );
+  return <Component className={className} strokeWidth={name.startsWith("Tb") ? strokeWidth : undefined} aria-hidden="true" />;
 };

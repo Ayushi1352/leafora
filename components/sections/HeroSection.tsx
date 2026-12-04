@@ -1,7 +1,6 @@
 import Image from "next/image";
 import type { HeroData } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
-import { sidePadding } from "@/components/ui/sectionSpace";
 import { buttonArrow, buttonClass, buttonSize, outlineButtonClass } from "@/components/ui/buttonStyles";
 
 /**
@@ -11,16 +10,14 @@ import { buttonArrow, buttonClass, buttonSize, outlineButtonClass } from "@/comp
  * corners rounded far more): the living room large on the left with a cream "Free delivery & potting" chip at its
  * foot, and on the right the plant of the month with its white card (name and price) under it. A soft pale green
  * circle sits behind the top right corner. Phones and tablets: the text first, the photos under it. The space under it
- * is the same as every section's.
+ * is the same as every section's (--section-gap).
  */
 export const HeroSection = ({ data }: { data?: HeroData }) => {
   if (!data) return null;
 
   return (
     <section id={data.id} className="relative isolate overflow-hidden bg-[var(--color-bg-tint)]">
-      <div
-        className={`grid gap-12 pb-12 pt-28 sm:gap-14 sm:pt-36 lg:grid-cols-[1fr_46rem] lg:gap-[6rem] lg:pb-[48px] lg:pt-[12.5rem] ${sidePadding}`}
-      >
+      <div className="grid gap-12 pb-[var(--section-gap)] pt-28 sm:gap-14 sm:pt-36 lg:grid-cols-[1fr_46rem] lg:gap-[6rem] lg:pt-[12.5rem] px-4 sm:px-6 md:px-8 lg:px-[7rem]">
         <div data-reveal className="min-w-0 lg:self-center">
           <p className="flex items-center gap-3 font-sans text-[0.78rem] font-bold uppercase tracking-[0.18em] text-[var(--color-clay)] sm:text-[0.85rem] lg:gap-[1.2rem] lg:text-[1.15rem]">
             <span aria-hidden="true" className="h-0.5 w-8 rounded-full bg-[var(--color-clay)] lg:h-[0.15rem] lg:w-[3.6rem]" />
@@ -61,21 +58,34 @@ export const HeroSection = ({ data }: { data?: HeroData }) => {
               <span className="grid size-8 shrink-0 place-items-center rounded-full bg-[var(--color-clay)] text-[var(--color-white)] lg:size-[3.6rem]">
                 <Icon name={data.badge.icon} className="size-4 lg:size-[1.8rem]" strokeWidth={1.8} />
               </span>
-              <span className="whitespace-pre-line font-sans text-[0.68rem] font-bold leading-tight text-[var(--color-ink)] sm:text-[0.75rem] lg:text-[1.1rem]">{data.badge.label}</span>
+              <span className="whitespace-pre-line font-sans text-[0.68rem] font-bold leading-tight text-[var(--color-ink)] sm:text-[0.75rem] lg:text-[1.1rem]">
+                {data.badge.label}
+              </span>
             </p>
           </div>
 
           <div className="flex min-h-0 flex-col gap-3 sm:gap-4 lg:gap-[1.6rem]">
             <div className="relative min-h-0 flex-1 overflow-hidden rounded-[1.25rem] rounded-bl-[4rem] rounded-tr-[4rem] bg-[var(--color-green-soft)] shadow-[0_2.4rem_4rem_-2.4rem_var(--color-shadow-strong)] lg:rounded-[2rem] lg:rounded-bl-[8rem] lg:rounded-tr-[8rem]">
-              <Image src={data.card.image} alt={data.card.imageAlt} fill quality={90} sizes="(min-width: 1920px) 380px, (min-width: 1024px) 20vw, 44vw" className="object-cover" />
+              <Image
+                src={data.card.image}
+                alt={data.card.imageAlt}
+                fill
+                quality={90}
+                sizes="(min-width: 1920px) 380px, (min-width: 1024px) 20vw, 44vw"
+                className="object-cover"
+              />
             </div>
             <div className="rounded-[1.1rem] bg-[var(--color-white)] p-3 shadow-[0_1.8rem_3.2rem_-1.8rem_var(--color-shadow-strong)] sm:p-4 lg:rounded-[1.6rem] lg:px-[2rem] lg:py-[1.8rem]">
               <span className="flex items-center gap-1.5 font-sans text-[0.6rem] font-bold uppercase tracking-[0.12em] text-[var(--color-clay)] sm:text-[0.68rem] lg:gap-[0.6rem] lg:text-[0.95rem]">
                 <Icon name="TbPlant" className="size-3.5 shrink-0 lg:size-[1.4rem]" strokeWidth={2} />
                 {data.card.label}
               </span>
-              <span className="mt-1 block font-display text-[0.95rem] font-semibold leading-tight text-[var(--color-ink)] sm:text-[1.15rem] lg:mt-[0.5rem] lg:text-[1.75rem]">{data.card.title}</span>
-              <span className="mt-1 block font-sans text-[0.85rem] font-extrabold text-[var(--color-green)] sm:text-[0.95rem] lg:mt-[0.4rem] lg:text-[1.4rem]">{data.card.price}</span>
+              <span className="mt-1 block font-display text-[0.95rem] font-semibold leading-tight text-[var(--color-ink)] sm:text-[1.15rem] lg:mt-[0.5rem] lg:text-[1.75rem]">
+                {data.card.title}
+              </span>
+              <span className="mt-1 block font-sans text-[0.85rem] font-extrabold text-[var(--color-green)] sm:text-[0.95rem] lg:mt-[0.4rem] lg:text-[1.4rem]">
+                {data.card.price}
+              </span>
             </div>
           </div>
         </div>

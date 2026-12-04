@@ -15,17 +15,9 @@ import { sectionId, useActiveSection } from "@/components/ui/useActiveSection";
  * (which has the button instead of a link) no link is marked and the button gets a ring.
  * Phones and tablets get a round menu button that opens the links in a card under the bar (two columns from 640px up).
  */
-export const Header = ({
-  data,
-  company,
-}: {
-  data?: HeaderData;
-  company: CompanyData;
-}) => {
+export const Header = ({ data, company }: { data?: HeaderData; company: CompanyData }) => {
   // the button's section is watched too, so reaching it clears the last link's mark instead of keeping it
-  const active = useActiveSection(
-    data ? [...data.navLinks.map((link) => link.url), data.buttonUrl] : [],
-  );
+  const active = useActiveSection(data ? [...data.navLinks.map((link) => link.url), data.buttonUrl] : []);
   const buttonCurrent = data ? sectionId(data.buttonUrl) === active : false;
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -51,16 +43,10 @@ export const Header = ({
   /** The logo scrolls back to the top and drops any "#section" from the address bar, without reloading the page */
   const goHome = (event: React.MouseEvent<HTMLAnchorElement>) => {
     setOpen(false);
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0)
-      return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
     event.preventDefault();
     window.scrollTo({ top: 0 });
-    if (window.location.hash)
-      history.pushState(
-        null,
-        "",
-        window.location.pathname + window.location.search,
-      );
+    if (window.location.hash) history.pushState(null, "", window.location.pathname + window.location.search);
   };
 
   const solid = scrolled || open;
@@ -68,30 +54,17 @@ export const Header = ({
   return (
     <header
       className={`fixed inset-x-0 top-0 z-40 mx-auto max-w-[120rem] transition-[background-color,box-shadow] duration-300 ${
-        solid
-          ? "bg-[var(--color-bg-main)] shadow-[0_1px_0_var(--color-border)]"
-          : "bg-transparent"
+        solid ? "bg-[var(--color-bg-main)] shadow-[0_1px_0_var(--color-border)]" : "bg-transparent"
       }`}
     >
       <div
         className={`flex items-center gap-4 px-4 transition-[height] duration-300 sm:px-6 md:px-8 lg:px-[7rem] ${solid ? "h-16 lg:h-[5.5rem]" : "h-16 sm:h-[4.75rem] lg:h-[7rem]"}`}
       >
-        <Link
-          href={data.logoUrl}
-          onClick={goHome}
-          aria-label={data.homeLabel}
-          className="shrink-0 transition-opacity duration-300 hover:opacity-80"
-        >
-          <Logo
-            company={company}
-            className="text-[0.95rem] lg:text-[1.55rem]"
-          />
+        <Link href={data.logoUrl} onClick={goHome} aria-label={data.homeLabel} className="shrink-0 transition-opacity duration-300 hover:opacity-80">
+          <Logo company={company} className="text-[0.95rem] lg:text-[1.55rem]" />
         </Link>
 
-        <nav
-          aria-label={data.mainNavLabel}
-          className="mx-auto hidden items-center gap-[2.4rem] lg:flex"
-        >
+        <nav aria-label={data.mainNavLabel} className="mx-auto hidden items-center gap-[2.4rem] lg:flex">
           {data.navLinks.map((link) => {
             const current = sectionId(link.url) === active;
             return (
@@ -122,11 +95,7 @@ export const Header = ({
             }`}
           >
             {data.buttonText}
-            <Icon
-              name="TbArrowRight"
-              className={`${buttonArrow} size-4 lg:size-[1.4rem]`}
-              strokeWidth={2.2}
-            />
+            <Icon name="TbArrowRight" className={`${buttonArrow} size-4 lg:size-[1.4rem]`} strokeWidth={2.2} />
           </a>
           <button
             type="button"
@@ -136,11 +105,7 @@ export const Header = ({
             aria-label={open ? data.closeMenuLabel : data.openMenuLabel}
             className="grid size-11 place-items-center rounded-full border border-[var(--color-border-strong)] bg-[var(--color-white)] text-[var(--color-ink)] transition-colors hover:border-[var(--color-green)] hover:text-[var(--color-green)] lg:hidden"
           >
-            <Icon
-              name={open ? "TbX" : "TbMenu2"}
-              className="size-6"
-              strokeWidth={2}
-            />
+            <Icon name={open ? "TbX" : "TbMenu2"} className="size-6" strokeWidth={2} />
           </button>
         </div>
       </div>
@@ -156,9 +121,7 @@ export const Header = ({
         id="mobile-menu"
         aria-label={data.mobileNavLabel}
         className={`absolute inset-x-4 top-full mt-2 grid max-h-[calc(100dvh-5rem)] overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-white)] shadow-[0_1.25rem_3rem_-1.25rem_var(--color-shadow-strong)] transition-[grid-template-rows,opacity] duration-500 sm:inset-x-6 md:inset-x-8 lg:hidden ${
-          open
-            ? "grid-rows-[1fr] opacity-100"
-            : "pointer-events-none invisible grid-rows-[0fr] opacity-0"
+          open ? "grid-rows-[1fr] opacity-100" : "pointer-events-none invisible grid-rows-[0fr] opacity-0"
         }`}
       >
         <div className="min-h-0 overflow-y-auto">
@@ -178,27 +141,15 @@ export const Header = ({
                     }`}
                   >
                     {link.label}
-                    <Icon
-                      name="TbArrowRight"
-                      className="size-4 text-[var(--color-green)] transition-transform group-hover:translate-x-1"
-                      strokeWidth={2.2}
-                    />
+                    <Icon name="TbArrowRight" className="size-4 text-[var(--color-green)] transition-transform group-hover:translate-x-1" strokeWidth={2.2} />
                   </a>
                 </li>
               );
             })}
             <li className="pt-2 sm:hidden">
-              <a
-                href={data.buttonUrl}
-                onClick={() => setOpen(false)}
-                className={`${buttonClass} h-12 w-full gap-2 rounded-full text-base`}
-              >
+              <a href={data.buttonUrl} onClick={() => setOpen(false)} className={`${buttonClass} h-12 w-full gap-2 rounded-full text-base`}>
                 {data.buttonText}
-                <Icon
-                  name="TbArrowRight"
-                  className={`${buttonArrow} size-5`}
-                  strokeWidth={2.2}
-                />
+                <Icon name="TbArrowRight" className={`${buttonArrow} size-5`} strokeWidth={2.2} />
               </a>
             </li>
           </ul>

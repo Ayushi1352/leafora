@@ -1,8 +1,7 @@
 import Image from "next/image";
 import type { ServicesData } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
-import { SectionTitle } from "@/components/ui/SectionHeading";
-import { scrollMargin, sectionSpace, sidePadding } from "@/components/ui/sectionSpace";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 
 /**
  * On cream: the centred heading, then the four services, four per row from 1024px up, two on tablets and one on
@@ -13,9 +12,9 @@ export const ServicesSection = ({ data }: { data?: ServicesData }) => {
   if (!data) return null;
 
   return (
-    <section id={data.id} className={`bg-[var(--color-bg-main)] ${scrollMargin} ${sectionSpace}`}>
-      <div className={sidePadding}>
-        <SectionTitle data={data} align="center" breakAccent />
+    <section id={data.id} className="bg-[var(--color-bg-main)] scroll-mt-16 lg:scroll-mt-[5.5rem] py-[var(--section-gap)]">
+      <div className="px-4 sm:px-6 md:px-8 lg:px-[7rem]">
+        <SectionHeading label={data.label} titleTop={data.titleTop} titleAccent={data.titleAccent} description={data.description} align="center" breakAccent />
 
         <ul className="mt-10 grid gap-5 sm:grid-cols-2 sm:gap-6 lg:mt-[4.4rem] lg:grid-cols-4 lg:gap-[2.4rem]">
           {data.items.map((item, index) => (
@@ -44,8 +43,12 @@ export const ServicesSection = ({ data }: { data?: ServicesData }) => {
                 </span>
               </div>
               <div className="px-3 pb-4 pt-9 lg:px-[1.6rem] lg:pb-[2rem] lg:pt-[3.8rem]">
-                <h3 className="font-display text-[1.3rem] font-semibold leading-tight tracking-[-0.01em] text-[var(--color-ink)] lg:text-[2.1rem]">{item.title}</h3>
-                <p className="mt-2 font-sans text-[0.95rem] leading-[1.65] text-[var(--color-text-soft)] lg:mt-[0.8rem] lg:text-[1.3rem] lg:leading-[2.05rem]">{item.text}</p>
+                <h3 className="font-display text-[1.3rem] font-semibold leading-tight tracking-[-0.01em] text-[var(--color-ink)] lg:text-[2.1rem]">
+                  {item.title}
+                </h3>
+                <p className="mt-2 font-sans text-[0.95rem] leading-[1.65] text-[var(--color-text-soft)] lg:mt-[0.8rem] lg:text-[1.3rem] lg:leading-[2.05rem]">
+                  {item.text}
+                </p>
               </div>
             </li>
           ))}

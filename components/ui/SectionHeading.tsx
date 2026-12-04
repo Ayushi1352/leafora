@@ -28,15 +28,25 @@ const SectionLabel = ({ label, light }: SectionLabelProps) => (
     }`}
   >
     <svg viewBox="0 0 16 16" aria-hidden="true" className="size-4 shrink-0 lg:size-[1.4rem]">
-      <path d="M2.5 13.5C2.5 7 6.5 2.5 13.5 2.5 13.5 9.5 9 13.5 2.5 13.5Z" fill="currentColor" fillOpacity=".18" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
+      <path
+        d="M2.5 13.5C2.5 7 6.5 2.5 13.5 2.5 13.5 9.5 9 13.5 2.5 13.5Z"
+        fill="currentColor"
+        fillOpacity=".18"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinejoin="round"
+      />
       <path d="M2.5 13.5 9.5 6.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
     </svg>
     {label}
   </p>
 );
 
-type SectionTitleProps = {
-  data: { label: string; titleTop: string; titleAccent: string; description?: string };
+type Props = {
+  label: string;
+  titleTop: string;
+  titleAccent: string;
+  description?: string;
   align?: "left" | "center";
   /** the highlighted words on a line of their own from 1024px up too (phones and tablets always break before them) */
   breakAccent?: boolean;
@@ -45,23 +55,27 @@ type SectionTitleProps = {
 };
 
 /** A section's label, its serif title (the highlighted words in green italics) and the intro text, on the left or centred */
-export const SectionTitle = ({ data, align = "left", breakAccent = false, tone = "dark" }: SectionTitleProps) => {
+export const SectionHeading = ({ label, titleTop, titleAccent, description, align = "left", breakAccent = false, tone = "dark" }: Props) => {
   const center = align === "center";
   const light = tone === "light";
   return (
     <div data-reveal className={center ? "mx-auto flex max-w-[44rem] flex-col items-center text-center lg:max-w-[84rem]" : ""}>
-      <SectionLabel label={data.label} light={light} />
-      <h2 className={`mt-4 font-display font-medium tracking-[-0.02em] lg:mt-[1.6rem] ${titleSize} ${light ? "text-[var(--color-white)]" : "text-[var(--color-ink)]"}`}>
-        {data.titleTop}{" "}
-        <span className={`${breakAccent ? "block" : "block lg:inline"} italic ${light ? "text-[var(--color-green-light)]" : "text-[var(--color-green)]"}`}>{data.titleAccent}</span>
+      <SectionLabel label={label} light={light} />
+      <h2
+        className={`mt-4 font-display font-medium tracking-[-0.02em] lg:mt-[1.6rem] ${titleSize} ${light ? "text-[var(--color-white)]" : "text-[var(--color-ink)]"}`}
+      >
+        {titleTop}{" "}
+        <span className={`${breakAccent ? "block" : "block lg:inline"} italic ${light ? "text-[var(--color-green-light)]" : "text-[var(--color-green)]"}`}>
+          {titleAccent}
+        </span>
       </h2>
-      {data.description && (
+      {description && (
         <p
           className={`mt-4 font-sans lg:mt-[1.4rem] ${introSize} ${center ? "max-w-[40rem] lg:max-w-[62rem]" : "max-w-[40rem] lg:max-w-[56rem]"} ${
             light ? "text-[var(--color-white-70)]" : "text-[var(--color-text-soft)]"
           }`}
         >
-          {data.description}
+          {description}
         </p>
       )}
     </div>

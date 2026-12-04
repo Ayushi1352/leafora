@@ -1,8 +1,4 @@
-import type {
-  CompanyData,
-  FooterData,
-  LinkItem,
-} from "@/types/templates.types";
+import type { CompanyData, FooterData, LinkItem } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
 import { Logo } from "@/components/ui/Logo";
 import { external } from "@/components/ui/links";
@@ -22,43 +18,24 @@ async function currentYear() {
  * block across the full width, then the two link columns and the contact details as three columns. From 1024px up all
  * four blocks in one row, each as wide as its content, with the leftover width shared equally between them.
  */
-export const Footer = async ({
-  data,
-  company,
-  links = [],
-}: {
-  data?: FooterData;
-  company: CompanyData;
-  links?: LinkItem[];
-}) => {
+export const Footer = async ({ data, company, links = [] }: { data?: FooterData; company: CompanyData; links?: LinkItem[] }) => {
   if (!data) return null;
   const [copyrightStart, copyrightEnd = ""] = fill(data.copyrightText, {
     year: await currentYear(),
   }).split("{poweredBy}");
-  const contactItems = data.contactIds.flatMap((id) =>
-    company.contactItems.filter((item) => item.id === id),
-  );
-  const heading =
-    "font-sans text-[0.8rem] font-bold uppercase tracking-[0.18em] text-[var(--color-green-light)] lg:text-[1.15rem]";
-  const linkClass =
-    "font-sans text-[0.95rem] text-[var(--color-white-70)] transition-colors hover:text-[var(--color-green-light)] lg:text-[1.3rem]";
+  const contactItems = data.contactIds.flatMap((id) => company.contactItems.filter((item) => item.id === id));
+  const heading = "font-sans text-[0.8rem] font-bold uppercase tracking-[0.18em] text-[var(--color-green-light)] lg:text-[1.15rem]";
+  const linkClass = "font-sans text-[0.95rem] text-[var(--color-white-70)] transition-colors hover:text-[var(--color-green-light)] lg:text-[1.3rem]";
 
   return (
     <footer className="bg-[var(--color-ink)] text-[var(--color-white)]">
       <div className="grid grid-cols-2 gap-x-6 gap-y-8 px-4 pb-8 pt-12 sm:px-6 md:grid-cols-3 md:gap-x-10 md:px-8 lg:flex lg:justify-between lg:gap-x-[6rem] lg:px-[7rem] lg:pb-[3rem] lg:pt-[4.4rem]">
         <div className="col-span-2 md:col-span-3 lg:w-[34rem] lg:shrink-0">
-          <Logo
-            company={company}
-            tone="light"
-            className="text-[1rem] lg:text-[1.6rem]"
-          />
+          <Logo company={company} tone="light" className="text-[1rem] lg:text-[1.6rem]" />
           <p className="mt-4 max-w-[26rem] font-sans text-[0.95rem] leading-[1.7] text-[var(--color-white-70)] lg:mt-[1.6rem] lg:max-w-[34rem] lg:text-[1.3rem] lg:leading-[2.1rem]">
             {data.description}
           </p>
-          <ul
-            aria-label={data.socialLabel}
-            className="mt-5 flex gap-2.5 lg:mt-[1.8rem] lg:gap-[0.8rem]"
-          >
+          <ul aria-label={data.socialLabel} className="mt-5 flex gap-2.5 lg:mt-[1.8rem] lg:gap-[0.8rem]">
             {data.socialLinks.map((link) => (
               <li key={link.id}>
                 <a
@@ -118,9 +95,7 @@ export const Footer = async ({
                       {content}
                     </a>
                   ) : (
-                    <p className="flex items-start gap-3 font-sans text-[0.95rem] text-[var(--color-white-70)] lg:gap-[1rem] lg:text-[1.3rem]">
-                      {content}
-                    </p>
+                    <p className="flex items-start gap-3 font-sans text-[0.95rem] text-[var(--color-white-70)] lg:gap-[1rem] lg:text-[1.3rem]">{content}</p>
                   )}
                 </li>
               );

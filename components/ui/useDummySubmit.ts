@@ -46,7 +46,10 @@ export function useDummySubmit({ sendDelay = 1200, visibleFor = 5000, fadeFor = 
     event.preventDefault();
     if (status === "sending") return;
     const data = new FormData(event.currentTarget);
-    const firstName = String(data.get("name") ?? "").trim().split(/\s+/)[0] ?? "";
+    const firstName =
+      String(data.get("name") ?? "")
+        .trim()
+        .split(/\s+/)[0] ?? "";
     clearTimers();
     setStatus("sending");
     later(() => {

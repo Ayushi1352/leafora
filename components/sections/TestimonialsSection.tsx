@@ -1,33 +1,12 @@
 import Image from "next/image";
-import type {
-  ServiceItem,
-  TestimonialItem,
-  TestimonialsData,
-} from "@/types/templates.types";
+import type { ServiceItem, TestimonialItem, TestimonialsData } from "@/types/templates.types";
 import { Icon } from "@/components/ui/Icon";
-import { SectionTitle } from "@/components/ui/SectionHeading";
-import {
-  scrollMargin,
-  sectionSpace,
-  sidePadding,
-} from "@/components/ui/sectionSpace";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { fill } from "@/components/ui/text";
 
 /** A row of amber stars */
-const Stars = ({
-  count,
-  label,
-  className,
-}: {
-  count: number;
-  label: string;
-  className: string;
-}) => (
-  <span
-    role="img"
-    aria-label={label}
-    className="flex gap-0.5 text-[var(--color-amber)] lg:gap-[0.3rem]"
-  >
+const Stars = ({ count, label, className }: { count: number; label: string; className: string }) => (
+  <span role="img" aria-label={label} className="flex gap-0.5 text-[var(--color-amber)] lg:gap-[0.3rem]">
     {Array.from({ length: count }, (_, n) => (
       <Icon key={n} name="FaStar" className={className} />
     ))}
@@ -47,11 +26,7 @@ type ReviewProps = {
 const Review = ({ item, data, service }: ReviewProps) => (
   <figure className="group flex h-full flex-col rounded-[1.5rem] border border-[var(--color-border)] bg-[var(--color-white)] p-6 transition-colors duration-500 hover:border-[var(--color-green)] hover:bg-[var(--color-green)] sm:p-7 lg:rounded-[1.9rem] lg:border-[0.0625rem] lg:p-[2.6rem]">
     <div className="flex items-center justify-between">
-      <Stars
-        count={item.stars}
-        label={fill(data.ratingLabel, { stars: item.stars })}
-        className="size-4 lg:size-[1.4rem]"
-      />
+      <Stars count={item.stars} label={fill(data.ratingLabel, { stars: item.stars })} className="size-4 lg:size-[1.4rem]" />
       <Icon
         name="TbQuote"
         className="size-9 text-[var(--color-green-soft)] transition-colors duration-500 group-hover:text-[var(--color-green-light)] lg:size-[3.8rem]"
@@ -93,38 +68,18 @@ const Review = ({ item, data, service }: ReviewProps) => (
  * On cream. The heading on the left, then the three white reviews side by side, each turning green on hover (from 1024px up); tablets: the first across the full width and the other two side by side; phones: one under the other.
  * `services` gives each review the name of the service it booked.
  */
-export const TestimonialsSection = ({
-  data,
-  services = [],
-}: {
-  data?: TestimonialsData;
-  services?: ServiceItem[];
-}) => {
+export const TestimonialsSection = ({ data, services = [] }: { data?: TestimonialsData; services?: ServiceItem[] }) => {
   if (!data) return null;
 
   return (
-    <section
-      id={data.id}
-      className={`bg-[var(--color-bg-main)] ${scrollMargin} ${sectionSpace}`}
-    >
-      <div className={sidePadding}>
-        <SectionTitle data={data} breakAccent />
+    <section id={data.id} className="bg-[var(--color-bg-main)] scroll-mt-16 lg:scroll-mt-[5.5rem] py-[var(--section-gap)]">
+      <div className="px-4 sm:px-6 md:px-8 lg:px-[7rem]">
+        <SectionHeading label={data.label} titleTop={data.titleTop} titleAccent={data.titleAccent} breakAccent />
 
         <ul className="mt-8 grid gap-4 sm:gap-5 md:grid-cols-2 lg:mt-[3.6rem] lg:grid-cols-3 lg:gap-[2.4rem]">
           {data.items.map((item, index) => (
-            <li
-              key={item.id}
-              data-reveal
-              data-reveal-delay={index * 90}
-              className={index === 0 ? "md:col-span-2 lg:col-span-1" : ""}
-            >
-              <Review
-                item={item}
-                data={data}
-                service={services.find(
-                  (service) => service.id === item.serviceId,
-                )}
-              />
+            <li key={item.id} data-reveal data-reveal-delay={index * 90} className={index === 0 ? "md:col-span-2 lg:col-span-1" : ""}>
+              <Review item={item} data={data} service={services.find((service) => service.id === item.serviceId)} />
             </li>
           ))}
         </ul>

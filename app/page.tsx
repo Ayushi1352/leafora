@@ -1,10 +1,10 @@
 import rawData from "@/data/templates.json";
 import type { LeaforaTemplateData } from "@/types/templates.types";
 import { HeroSection } from "@/components/sections/HeroSection";
-import { ServicesSection } from "@/components/sections/ServicesSection";
-import { PlantsSection } from "@/components/sections/PlantsSection";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { WhySection } from "@/components/sections/WhySection";
+import { ServicesSection } from "@/components/sections/ServicesSection";
+import { PlantsSection } from "@/components/sections/PlantsSection";
 import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { ContactSection } from "@/components/sections/ContactSection";
@@ -12,6 +12,8 @@ import { ContactSection } from "@/components/sections/ContactSection";
 const templateData: LeaforaTemplateData = rawData;
 const sectionData = templateData.categories.Startup.sections;
 const commonData = templateData.common;
+const servicesData = sectionData.Services?.variants?.StartupServices1;
+const plantsData = sectionData.Plants?.variants?.StartupPlants1;
 
 /*
   One landing page. Each section's id (templates.json) matches the menu and footer links ("#about" → id="about").
@@ -24,20 +26,15 @@ export default function Home() {
       <HeroSection data={sectionData.Hero?.variants?.StartupHero1} />
       <AboutSection data={sectionData.About?.variants?.StartupAbout1} />
       <WhySection data={sectionData.Why?.variants?.StartupWhy1} />
-      <ServicesSection
-        data={sectionData.Services?.variants?.StartupServices1}
-      />
-      <PlantsSection data={sectionData.Plants?.variants?.StartupPlants1} />
-      <TestimonialsSection
-        data={sectionData.Testimonials?.variants?.StartupTestimonials1}
-        services={sectionData.Services?.variants?.StartupServices1?.items}
-      />
+      <ServicesSection data={servicesData} />
+      <PlantsSection data={plantsData} />
+      <TestimonialsSection data={sectionData.Testimonials?.variants?.StartupTestimonials1} services={servicesData?.items} />
       <FaqSection data={sectionData.Faq?.variants?.StartupFaq1} />
       <ContactSection
         data={sectionData.Contact?.variants?.StartupContact1}
         form={sectionData.EnquiryForm?.variants?.StartupEnquiryForm1}
-        services={sectionData.Services?.variants?.StartupServices1?.items}
-        plants={sectionData.Plants?.variants?.StartupPlants1?.items}
+        services={servicesData?.items}
+        plants={plantsData?.items}
         company={commonData.company}
       />
     </main>

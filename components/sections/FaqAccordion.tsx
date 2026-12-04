@@ -37,10 +37,14 @@ export const FaqAccordion = ({ items }: { items: FaqItem[] }) => {
                 onClick={() => setOpen(expanded ? null : item.id)}
                 className="group flex w-full items-center justify-between gap-4 px-5 py-3.5 text-left sm:px-6 sm:py-4 lg:gap-[2rem] lg:px-[2.4rem] lg:py-[1.4rem]"
               >
-                <span className="flex-1 font-display text-[1.05rem] font-semibold leading-snug tracking-[-0.015em] text-[var(--color-ink)] sm:text-[1.15rem] lg:text-[1.75rem]">{item.question}</span>
+                <span className="flex-1 font-display text-[1.05rem] font-semibold leading-snug tracking-[-0.015em] text-[var(--color-ink)] sm:text-[1.15rem] lg:text-[1.75rem]">
+                  {item.question}
+                </span>
                 <span
                   className={`grid size-9 shrink-0 place-items-center rounded-full transition-[background-color,color,transform] duration-300 lg:size-[3.2rem] ${
-                    expanded ? "rotate-45 bg-[var(--color-green)] text-[var(--color-white)]" : "bg-[var(--color-bg-tint)] text-[var(--color-ink)] group-hover:text-[var(--color-green)]"
+                    expanded
+                      ? "rotate-45 bg-[var(--color-green)] text-[var(--color-white)]"
+                      : "bg-[var(--color-bg-tint)] text-[var(--color-ink)] group-hover:text-[var(--color-green)]"
                   }`}
                 >
                   <Icon name="TbPlus" className="size-4 lg:size-[1.5rem]" strokeWidth={2.2} />
